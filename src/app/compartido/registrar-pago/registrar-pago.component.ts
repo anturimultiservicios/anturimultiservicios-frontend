@@ -802,6 +802,7 @@ export class RegistrarPagoComponent implements OnDestroy {
         if (c.afiliadoId) {
           this.estados.delete(c.afiliadoId);
           this.periodos.delete('a' + c.afiliadoId);
+          this.mesesCache.delete('a' + c.afiliadoId);
           this.cargarEstados([c.afiliadoId]);
         }
         if (c.empresaId && this.empresaExpandidaId) {
@@ -839,6 +840,9 @@ export class RegistrarPagoComponent implements OnDestroy {
   readonly mesTexto = nombreMes;
   estados = new Map<number, EstadoPagoAfiliado>();
   periodos = new Map<string, string>();
+  // 2026-12-05 (Anyi: "selecciono noviembre y no deja, sigue agosto"): la lista de
+  // meses no debe moverse cuando uno escoge; se ancla al mes que sigue y queda fija.
+  private mesesCache = new Map<string, { centro: string; lista: { valor: string; nombre: string }[] }>();
 
   private cargarEstados(ids: number[]): void {
     const faltan = ids.filter((id) => !this.estados.has(id));
@@ -856,7 +860,16 @@ export class RegistrarPagoComponent implements OnDestroy {
   }
 
   mesesPara(clave: string): { valor: string; nombre: string }[] {
-    return mesesCercanos(this.periodoDe(clave), 3, 3);
+    // La lista se ancla al mes que sigue (no al que uno escoge), así no se
+    // re-centra en cada clic y el select conserva la selección. Se recalcula
+    // solo si cambia ese ancla (p. ej. cuando llega el estado del afiliado).
+    const e = this.estados.get(Number(clave.slice(1)));
+    const centro = e?.periodoSiguiente ?? this.fechaPago.slice(0, 7);
+    const guardado = this.mesesCache.get(clave);
+    if (guardado && guardado.centro === centro) return guardado.lista;
+    const lista = mesesCercanos(centro, 6, 6);
+    this.mesesCache.set(clave, { centro, lista });
+    return lista;
   }
 
   avisoAdelantado(clave: string): string {
@@ -933,6 +946,8 @@ export class RegistrarPagoComponent implements OnDestroy {
     this.motivoAjuste = '';
     this.seleccionCuentas.clear();
     this.seleccionados.clear();
+    this.periodos.clear();
+    this.mesesCache.clear();
     this.canalSeleccionado = null;
     this.fechaPago = this.hoyIso;
     this.errorRegistro = '';
