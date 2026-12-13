@@ -2,184 +2,123 @@
 
 <main class="pagina-inicio">
 
-  <!-- SECCIÓN PORTADA / HERO -->
+  <!-- PORTADA: qué hacemos y cómo hablar con nosotros hoy mismo -->
   <section class="portada" id="inicio">
-    <div class="portada__fondo">
-      <div class="portada__forma portada__forma-1"></div>
-      <div class="portada__forma portada__forma-2"></div>
-      <div class="portada__forma portada__forma-3"></div>
-    </div>
     <div class="portada__contenido contenedor">
-      <div class="portada__logo-grande">
-        <div class="portada__logo-contenedor">
-          <img src="/assets/imagenes/logo-2026.png" alt="Anturi Multiservicios" class="portada__logo-img">
-          <div class="portada__logo-anillo portada__logo-anillo-1"></div>
-          <div class="portada__logo-anillo portada__logo-anillo-2"></div>
-        </div>
-      </div>
-
       <div class="portada__texto">
-        <span class="portada__etiqueta">{{ 'portada.etiqueta' | translate }}</span>
-        <h1 class="portada__titulo">
-          {{ 'portada.titulo' | translate }}
-          <span class="portada__titulo-destacado">{{ 'portada.tituloDestacado' | translate }}</span>
-        </h1>
+        <h1 class="portada__titulo">{{ 'portada.titulo' | translate }} {{ 'portada.tituloDestacado' | translate }}</h1>
         <p class="portada__subtitulo">{{ 'portada.subtitulo' | translate }}</p>
         <div class="portada__acciones">
-          <button class="boton boton-secundario portada__btn-principal" (click)="irASeccion('servicios')">
+          <a class="boton portada__btn-wa" [href]="enlaceWhatsApp" target="_blank" rel="noopener">
+            {{ 'contacto.whatsapp' | translate }}
+          </a>
+          <button class="boton boton-contorno" (click)="irASeccion('servicios')">
             {{ 'portada.botonServicios' | translate }}
           </button>
-          <button class="boton boton-contorno portada__btn-secundario" (click)="irASeccion('contacto')">
-            {{ 'portada.botonContacto' | translate }}
-          </button>
-        </div>
-        <div class="portada__estadisticas">
-          <div class="portada__stat">
-            <span class="portada__stat-numero">+2</span>
-            <span class="portada__stat-texto">{{ 'portada.aniosExp' | translate }}</span>
-          </div>
-          <div class="portada__stat-divisor"></div>
-          <div class="portada__stat">
-            <span class="portada__stat-numero">{{ servicios.length }}</span>
-            <span class="portada__stat-texto">{{ 'portada.serviciosDisp' | translate }}</span>
-          </div>
-          <div class="portada__stat-divisor"></div>
-          <div class="portada__stat">
-            <span class="portada__stat-numero">100%</span>
-            <span class="portada__stat-texto">{{ 'portada.compromiso' | translate }}</span>
-          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Scroll indicator -->
-    <div class="portada__scroll-indicador">
-      <div class="portada__scroll-linea"></div>
+      <!-- Ficha de la oficina: dirección y el horario de hoy -->
+      <aside class="oficina">
+        <img src="/assets/imagenes/logo-2026.png" alt="Anturi Multiservicios" class="oficina__logo">
+        <dl class="oficina__datos">
+          <div>
+            <dt>{{ 'portada.oficina' | translate }}</dt>
+            <dd>{{ 'contacto.direccion' | translate }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'portada.hoy' | translate }}</dt>
+            <dd>{{ ('portada.horarioDia.' + claveHorarioHoy) | translate }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'contacto.labelTelefono' | translate }}</dt>
+            <dd><a href="tel:+573162852138">316 285 2138</a></dd>
+          </div>
+        </dl>
+        <p class="oficina__nota">{{ 'portada.etiqueta' | translate }}</p>
+      </aside>
     </div>
   </section>
 
-  <!-- SECCIÓN SERVICIOS CON CARRUSEL -->
+  <!-- SERVICIOS: los seis a la vista, cada uno con su pregunta por WhatsApp -->
   <section class="seccion-servicios" id="servicios">
     <div class="contenedor">
-      <div class="seccion-encabezado texto-central">
-        <span class="seccion-etiqueta">{{ 'nav.servicios' | translate }}</span>
+      <div class="seccion-encabezado">
         <h2>{{ 'servicios.titulo' | translate }}</h2>
         <p>{{ 'servicios.subtitulo' | translate }}</p>
       </div>
 
-      <!-- Carrusel -->
-      <div class="carrusel">
-        <div class="carrusel__fila">
-          <button class="carrusel__btn carrusel__btn-anterior" (click)="anterior()" aria-label="Anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-
-          <div class="carrusel__pista">
-            <div class="carrusel__tarjeta"
-                 *ngFor="let servicio of servicios; let i = index"
-                 [class.activa]="i === indiceCarrusel"
-                 [class.anterior-slide]="i === (indiceCarrusel - 1 + servicios.length) % servicios.length"
-                 [class.siguiente-slide]="i === (indiceCarrusel + 1) % servicios.length">
-              <div class="carrusel__icono" [class]="'icono-' + servicio.icono">
-                <ng-container [ngSwitch]="servicio.icono">
-                  <svg *ngSwitchCase="'salud'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                  </svg>
-                  <svg *ngSwitchCase="'pension'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="8" r="6"></circle>
-                    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
-                  </svg>
-                  <svg *ngSwitchCase="'arl'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  </svg>
-                  <svg *ngSwitchCase="'caja'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                  <svg *ngSwitchCase="'asesoria'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                  </svg>
-                  <svg *ngSwitchDefault viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </ng-container>
-              </div>
-              <h3 class="carrusel__titulo">{{ servicio.claveTitulo | translate }}</h3>
-              <p class="carrusel__descripcion">{{ servicio.claveDescripcion | translate }}</p>
-              <button class="boton boton-contorno carrusel__btn-info" (click)="irASeccion('contacto')">
-                {{ 'servicios.solicitarInfo' | translate }}
-              </button>
-            </div>
+      <ul class="servicios__lista">
+        <li class="servicio" *ngFor="let servicio of servicios">
+          <div class="servicio__icono" [class]="'icono-' + servicio.icono">
+            <ng-container [ngSwitch]="servicio.icono">
+              <svg *ngSwitchCase="'salud'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+              <svg *ngSwitchCase="'pension'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <svg *ngSwitchCase="'arl'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <svg *ngSwitchCase="'caja'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <svg *ngSwitchCase="'asesoria'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <svg *ngSwitchDefault viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </ng-container>
           </div>
-
-          <button class="carrusel__btn carrusel__btn-siguiente" (click)="siguiente()" aria-label="Siguiente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Indicadores -->
-        <div class="carrusel__indicadores">
-          <button *ngFor="let i of obtenerIndicadoresCarrusel()"
-                  class="carrusel__punto"
-                  [class.activo]="i === indiceCarrusel"
-                  (click)="irASlide(i)"
-                  [attr.aria-label]="'Servicio ' + (i + 1)">
-          </button>
-        </div>
-      </div>
+          <div class="servicio__texto">
+            <h3>{{ servicio.claveTitulo | translate }}</h3>
+            <p>{{ servicio.claveDescripcion | translate }}</p>
+            <a class="servicio__preguntar" [href]="enlaceServicio(servicio.claveTitulo | translate)" target="_blank" rel="noopener">
+              {{ 'servicios.preguntar' | translate }}
+            </a>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- SECCIÓN NOSOTROS / MISIÓN Y VISIÓN -->
+  <!-- NOSOTROS: quiénes somos, sin misión/visión de relleno -->
   <section class="seccion-nosotros" id="nosotros">
-    <div class="contenedor">
-      <div class="seccion-encabezado texto-central">
-        <span class="seccion-etiqueta">{{ 'nav.nosotros' | translate }}</span>
+    <div class="contenedor nosotros">
+      <div class="nosotros__texto">
         <h2>{{ 'nosotros.titulo' | translate }}</h2>
-        <p>{{ 'nosotros.subtitulo' | translate }}</p>
+        <p>{{ 'nosotros.texto' | translate }}</p>
       </div>
-
-      <div class="nosotros__tarjetas">
-        <div class="nosotros__tarjeta tarjeta">
-          <div class="nosotros__tarjeta-icono nosotros__icono-mision">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="10"></circle>
-              <circle cx="12" cy="12" r="6"></circle>
-              <circle cx="12" cy="12" r="2"></circle>
-            </svg>
-          </div>
-          <h3 class="nosotros__tarjeta-titulo">{{ 'nosotros.mision.titulo' | translate }}</h3>
-          <p class="nosotros__tarjeta-texto">{{ 'nosotros.mision.texto' | translate }}</p>
-        </div>
-
-        <div class="nosotros__tarjeta tarjeta">
-          <div class="nosotros__tarjeta-icono nosotros__icono-vision">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </div>
-          <h3 class="nosotros__tarjeta-titulo">{{ 'nosotros.vision.titulo' | translate }}</h3>
-          <p class="nosotros__tarjeta-texto">{{ 'nosotros.vision.texto' | translate }}</p>
-        </div>
-      </div>
+      <ul class="nosotros__hechos">
+        <li>
+          <strong>{{ 'nosotros.hecho1.titulo' | translate }}</strong>
+          <span>{{ 'nosotros.hecho1.texto' | translate }}</span>
+        </li>
+        <li>
+          <strong>{{ 'nosotros.hecho2.titulo' | translate }}</strong>
+          <span>{{ 'nosotros.hecho2.texto' | translate }}</span>
+        </li>
+        <li>
+          <strong>{{ 'nosotros.hecho3.titulo' | translate }}</strong>
+          <span>{{ 'nosotros.hecho3.texto' | translate }}</span>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- SECCIÓN CONTACTO -->
   <section class="seccion-contacto" id="contacto">
     <div class="contenedor">
-      <div class="seccion-encabezado texto-central">
-        <span class="seccion-etiqueta">{{ 'nav.contacto' | translate }}</span>
+      <div class="seccion-encabezado">
         <h2>{{ 'contacto.titulo' | translate }}</h2>
         <p>{{ 'contacto.subtitulo' | translate }}</p>
       </div>

@@ -439,3 +439,19 @@
   .wa-robot__nube::before { top: 12px; }
   .wa-robot__nube::after { top: 14px; }
 }
+
+/* En celular la nube tapa el contenido: saluda unos segundos y se va.
+   El bot sigue ahí para tocarlo. */
+@keyframes nubeIrse {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 768px) {
+  .wa-robot__nube {
+    animation: nubeAparecer 0.5s ease-out 0.6s both, nubeIrse 0.4s ease-in 7s forwards;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .wa-robot__nube { animation: nubeIrse 0s 7s forwards; }
+}

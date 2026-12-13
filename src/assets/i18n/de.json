@@ -15,7 +15,14 @@
     "aniosExp": "Jahre Erfahrung",
     "serviciosDisp": "Verfügbare Dienste",
     "compromiso": "Verpflichtung",
-    "etiqueta": "Service in ganz Kolumbien · Sitz in Quimbaya, Quindío"
+    "etiqueta": "Wir sind in Quimbaya für Sie da und per WhatsApp in ganz Kolumbien.",
+    "oficina": "Büro",
+    "hoy": "Heute geöffnet",
+    "horarioDia": {
+      "semana": "8:30 bis 12:00 und 14:00 bis 18:00 Uhr",
+      "sabado": "8:00 bis 12:00 Uhr",
+      "domingo": "Heute geschlossen. Schreiben Sie uns, wir antworten am Montag."
+    }
   },
   "servicios": {
     "titulo": "Unsere Leistungen",
@@ -26,7 +33,7 @@
     },
     "pension": {
       "titulo": "Rente",
-      "descripcion": "Anmeldung im Rentensystem. Sichern Sie Ihre Zukunft und die Ihrer Familie."
+      "descripcion": "Anmeldung im Rentensystem. Wir helfen Ihnen, die Kasse zu wählen und alles zu regeln, für Sie und Ihre Familie."
     },
     "arl": {
       "titulo": "Berufsrisiken",
@@ -44,10 +51,11 @@
       "titulo": "Dokumentenverwaltung",
       "descripcion": "Umfassendes Management von Dokumenten und Verwaltungsverfahren."
     },
-    "solicitarInfo": "Information anfordern"
+    "solicitarInfo": "Information anfordern",
+    "preguntar": "Per WhatsApp fragen"
   },
   "nosotros": {
-    "titulo": "Über Uns",
+    "titulo": "Über uns",
     "subtitulo": "Mehr als zwei Jahre an der Seite von Unternehmen und Arbeitnehmern in ganz Kolumbien",
     "mision": {
       "titulo": "Mission",
@@ -56,6 +64,19 @@
     "vision": {
       "titulo": "Vision",
       "texto": "Bis 2030 als eines der führenden Unternehmen im Bereich soziale Sicherheit in Kolumbien anerkannt zu werden, durch technologische Innovation und Serviceexzellenz."
+    },
+    "texto": "Anturi Multiservicios ist ein Büro in Quimbaya, Quindío, für Formalitäten der sozialen Sicherheit. Wir erledigen Anmeldungen, Änderungen und Anfragen für Sie, mit klaren Erklärungen.",
+    "hecho1": {
+      "titulo": "Vor Ort",
+      "texto": "Carrera 7 # 15-24, Quimbaya."
+    },
+    "hecho2": {
+      "titulo": "Aus der Ferne",
+      "texto": "Wenn Sie in einer anderen Stadt wohnen, erledigen wir alles per WhatsApp und E-Mail."
+    },
+    "hecho3": {
+      "titulo": "Privatpersonen und Firmen",
+      "texto": "Selbstständige, Arbeitgeber und ihre Mitarbeiter."
     }
   },
   "contacto": {

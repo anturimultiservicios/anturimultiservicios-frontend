@@ -15,7 +15,14 @@
     "aniosExp": "Años de experiencia",
     "serviciosDisp": "Servicios disponibles",
     "compromiso": "Compromiso",
-    "etiqueta": "Atención en toda Colombia · Sede en Quimbaya, Quindío"
+    "etiqueta": "Atendemos en Quimbaya y por WhatsApp a toda Colombia.",
+    "oficina": "Oficina",
+    "hoy": "Hoy atendemos",
+    "horarioDia": {
+      "semana": "8:30 am a 12:00 m y 2:00 pm a 6:00 pm",
+      "sabado": "8:00 am a 12:00 m",
+      "domingo": "Hoy no abrimos. Escríbanos y le respondemos el lunes."
+    }
   },
   "servicios": {
     "titulo": "Nuestros Servicios",
@@ -26,7 +33,7 @@
     },
     "pension": {
       "titulo": "Pensión",
-      "descripcion": "Afiliación al sistema pensional. Asegure su futuro y el de su familia con los mejores fondos del mercado."
+      "descripcion": "Afiliación al sistema pensional. Le ayudamos a escoger el fondo y a dejar todo en regla, para usted y su familia."
     },
     "arl": {
       "titulo": "Riesgos Profesionales",
@@ -44,10 +51,11 @@
       "titulo": "Trámites Documentales",
       "descripcion": "Gestión integral de documentos y trámites administrativos relacionados con la seguridad social."
     },
-    "solicitarInfo": "Solicitar información"
+    "solicitarInfo": "Solicitar información",
+    "preguntar": "Preguntar por WhatsApp"
   },
   "nosotros": {
-    "titulo": "Conózcanos",
+    "titulo": "Quiénes somos",
     "subtitulo": "Más de dos años acompañando a empresas y trabajadores en toda Colombia",
     "mision": {
       "titulo": "Misión",
@@ -56,6 +64,19 @@
     "vision": {
       "titulo": "Visión",
       "texto": "Ser reconocidos para el año 2030 como una empresa líder en gestión de seguridad social en Colombia, destacándonos por nuestra innovación tecnológica, excelencia en el servicio y el compromiso permanente con el bienestar de nuestros clientes y sus colaboradores."
+    },
+    "texto": "Anturi Multiservicios es una oficina de Quimbaya, Quindío, dedicada a los trámites de seguridad social. Hacemos las afiliaciones, los cambios y las consultas por usted, con explicaciones claras y sin vueltas.",
+    "hecho1": {
+      "titulo": "En persona",
+      "texto": "En la Carrera 7 # 15-24 de Quimbaya."
+    },
+    "hecho2": {
+      "titulo": "A distancia",
+      "texto": "Si vive en otra ciudad, hacemos el trámite por WhatsApp y correo."
+    },
+    "hecho3": {
+      "titulo": "Personas y empresas",
+      "texto": "Independientes, empleadores y sus trabajadores."
     }
   },
   "contacto": {

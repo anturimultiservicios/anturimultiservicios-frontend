@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { BarraNavComponent } from '../../compartido/barra-nav/barra-nav.component';
@@ -24,9 +24,11 @@ interface Servicio {
   templateUrl: './inicio.component.html',
   styleUrls: ['./inicio.component.css'],
 })
-export class InicioComponent implements OnInit, OnDestroy {
-  indiceCarrusel = 0;
-  private intervalCarrusel: ReturnType<typeof setInterval> | null = null;
+export class InicioComponent {
+  // Horario del día de hoy en la ficha de la oficina: domingo cerrado,
+  // sábado solo en la mañana, entre semana jornada partida.
+  readonly claveHorarioHoy = ((dia: number) =>
+    dia === 0 ? 'domingo' : dia === 6 ? 'sabado' : 'semana')(new Date().getDay());
 
   readonly servicios: Servicio[] = [
     {
@@ -61,14 +63,6 @@ export class InicioComponent implements OnInit, OnDestroy {
     },
   ];
 
-  ngOnInit(): void {
-    this.iniciarCarrusel();
-  }
-
-  ngOnDestroy(): void {
-    this.detenerCarrusel();
-  }
-
   irASeccion(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   }
@@ -79,41 +73,10 @@ export class InicioComponent implements OnInit, OnDestroy {
     'Hola, quisiera más información sobre sus servicios de seguridad social.'
   )}`;
 
-  // Carrusel
-  private iniciarCarrusel(): void {
-    this.intervalCarrusel = setInterval(() => {
-      this.siguiente();
-    }, 4500);
-  }
-
-  private detenerCarrusel(): void {
-    if (this.intervalCarrusel) {
-      clearInterval(this.intervalCarrusel);
-    }
-  }
-
-  siguiente(): void {
-    this.indiceCarrusel = (this.indiceCarrusel + 1) % this.servicios.length;
-    this.reiniciarCarrusel();
-  }
-
-  anterior(): void {
-    this.indiceCarrusel =
-      (this.indiceCarrusel - 1 + this.servicios.length) % this.servicios.length;
-    this.reiniciarCarrusel();
-  }
-
-  irASlide(i: number): void {
-    this.indiceCarrusel = i;
-    this.reiniciarCarrusel();
-  }
-
-  private reiniciarCarrusel(): void {
-    this.detenerCarrusel();
-    this.iniciarCarrusel();
-  }
-
-  obtenerIndicadoresCarrusel(): number[] {
-    return Array.from({ length: this.servicios.length }, (_, i) => i);
+  // Cada servicio abre WhatsApp con la pregunta ya escrita.
+  enlaceServicio(nombreServicio: string): string {
+    return `https://wa.me/573162852138?text=${encodeURIComponent(
+      `Hola, quisiera información sobre: ${nombreServicio}.`
+    )}`;
   }
 }

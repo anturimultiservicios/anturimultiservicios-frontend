@@ -15,7 +15,14 @@
     "aniosExp": "Années d'expérience",
     "serviciosDisp": "Services disponibles",
     "compromiso": "Engagement",
-    "etiqueta": "Service dans toute la Colombie · Siège à Quimbaya, Quindío"
+    "etiqueta": "Nous vous recevons à Quimbaya et sur WhatsApp partout en Colombie.",
+    "oficina": "Bureau",
+    "hoy": "Ouvert aujourd’hui",
+    "horarioDia": {
+      "semana": "8h30 à 12h00 et 14h00 à 18h00",
+      "sabado": "8h00 à 12h00",
+      "domingo": "Fermé aujourd’hui. Écrivez-nous, nous répondrons lundi."
+    }
   },
   "servicios": {
     "titulo": "Nos Services",
@@ -26,7 +33,7 @@
     },
     "pension": {
       "titulo": "Retraite",
-      "descripcion": "Affiliation au système de retraite. Sécurisez votre avenir et celui de votre famille."
+      "descripcion": "Affiliation au système de retraite. Nous vous aidons à choisir le fonds et à tout mettre en règle, pour vous et votre famille."
     },
     "arl": {
       "titulo": "Risques Professionnels",
@@ -44,10 +51,11 @@
       "titulo": "Gestion Documentaire",
       "descripcion": "Gestion intégrale des documents et démarches administratives liées à la sécurité sociale."
     },
-    "solicitarInfo": "Demander des informations"
+    "solicitarInfo": "Demander des informations",
+    "preguntar": "Demander sur WhatsApp"
   },
   "nosotros": {
-    "titulo": "Qui Sommes-Nous",
+    "titulo": "Qui sommes-nous",
     "subtitulo": "Plus de deux ans d'accompagnement des entreprises et travailleurs dans toute la Colombie",
     "mision": {
       "titulo": "Mission",
@@ -56,6 +64,19 @@
     "vision": {
       "titulo": "Vision",
       "texto": "Être reconnus d'ici 2030 comme une entreprise leader en gestion de sécurité sociale en Colombie, en nous distinguant par notre innovation technologique et notre excellence de service."
+    },
+    "texto": "Anturi Multiservicios est un bureau de Quimbaya, Quindío, spécialisé dans les démarches de sécurité sociale. Nous nous occupons des affiliations, des changements et des consultations pour vous, avec des explications claires.",
+    "hecho1": {
+      "titulo": "Sur place",
+      "texto": "Carrera 7 # 15-24, Quimbaya."
+    },
+    "hecho2": {
+      "titulo": "À distance",
+      "texto": "Si vous vivez dans une autre ville, tout se fait par WhatsApp et e-mail."
+    },
+    "hecho3": {
+      "titulo": "Particuliers et entreprises",
+      "texto": "Indépendants, employeurs et leurs salariés."
     }
   },
   "contacto": {

@@ -15,7 +15,14 @@
     "aniosExp": "Years of experience",
     "serviciosDisp": "Available services",
     "compromiso": "Commitment",
-    "etiqueta": "Serving all of Colombia · Office in Quimbaya, Quindío"
+    "etiqueta": "We serve you in Quimbaya and on WhatsApp anywhere in Colombia.",
+    "oficina": "Office",
+    "hoy": "Open today",
+    "horarioDia": {
+      "semana": "8:30 am to 12:00 pm and 2:00 pm to 6:00 pm",
+      "sabado": "8:00 am to 12:00 pm",
+      "domingo": "Closed today. Write to us and we will reply on Monday."
+    }
   },
   "servicios": {
     "titulo": "Our Services",
@@ -26,7 +33,7 @@
     },
     "pension": {
       "titulo": "Pension",
-      "descripcion": "Pension system affiliation. Secure your future and your family's with the best funds on the market."
+      "descripcion": "Pension system affiliation. We help you choose a fund and get everything in order, for you and your family."
     },
     "arl": {
       "titulo": "Professional Risks",
@@ -44,10 +51,11 @@
       "titulo": "Document Management",
       "descripcion": "Comprehensive management of documents and administrative procedures related to social security."
     },
-    "solicitarInfo": "Request information"
+    "solicitarInfo": "Request information",
+    "preguntar": "Ask on WhatsApp"
   },
   "nosotros": {
-    "titulo": "About Us",
+    "titulo": "About us",
     "subtitulo": "More than two years supporting companies and workers throughout Colombia",
     "mision": {
       "titulo": "Mission",
@@ -56,6 +64,19 @@
     "vision": {
       "titulo": "Vision",
       "texto": "To be recognized by 2030 as a leading social security management company in Colombia, standing out for our technological innovation, service excellence and permanent commitment to the well-being of our clients and their employees."
+    },
+    "texto": "Anturi Multiservicios is an office in Quimbaya, Quindío, that handles social security paperwork. We take care of affiliations, changes and inquiries for you, with clear explanations.",
+    "hecho1": {
+      "titulo": "In person",
+      "texto": "At Carrera 7 # 15-24, Quimbaya."
+    },
+    "hecho2": {
+      "titulo": "Remotely",
+      "texto": "If you live in another city, we handle it over WhatsApp and email."
+    },
+    "hecho3": {
+      "titulo": "People and companies",
+      "texto": "Self-employed workers, employers and their staff."
     }
   },
   "contacto": {
